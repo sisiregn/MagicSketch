@@ -1,0 +1,203 @@
+/* 
+   MagicSketch Stylesheet 🪄
+   A playful, colorful design system for children.
+*/
+
+:root {
+    /* Design Tokens: Colors & Fonts */
+    --bg-color: #fce4ec;
+    /* Soft Light pink background */
+    --card-bg: #ffffff;
+    /* Pure white for depth */
+    --primary-color: #4fc3f7;
+    /* Sky Blue for primary actions */
+    --primary-hover: #29b6f6;
+    --secondary-color: #ffb74d;
+    /* Sunny Orange for secondary actions */
+    --secondary-hover: #ffa726;
+    --text-color: #5d4037;
+    /* Warm Brown for better readability */
+    --font-family: 'Varela Round', sans-serif;
+    --radius: 25px;
+    /* Rounded corners for a friendly feel */
+}
+
+/* --- Base Layout --- */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: var(--font-family);
+    /* Pastel gradient background */
+    background: linear-gradient(135deg, #fce4ec 0%, #e1f5fe 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+/* --- Typography --- */
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: #ec407a;
+    /* Strong pink */
+    text-shadow: 2px 2px 0px #fff;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 0;
+    opacity: 0.8;
+}
+
+/* --- Components --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    transition: transform 0.3s ease;
+}
+
+.hidden {
+    display: none;
+    /* Used for state transitions in script.js */
+}
+
+/* --- Buttons --- */
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: var(--font-family);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 10px;
+}
+
+/* Bouncy primary button (Blue) */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 5px 0 #0288d1;
+}
+
+.btn-primary:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+/* Bouncy secondary button (Orange) */
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 5px 0 #f57c00;
+}
+
+.btn-secondary:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+/* --- Upload Area --- */
+.upload-area {
+    border: 4px dashed #b3e5fc;
+    border-radius: var(--radius);
+    padding: 40px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    background-color: #e1f5fe;
+}
+
+.icon-placeholder {
+    font-size: 4rem;
+}
+
+.error-msg {
+    color: #ef5350;
+    /* Alert red */
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* --- Loading Animations --- */
+.magic-wand {
+    font-size: 5rem;
+    animation: wave 1s infinite alternate;
+}
+
+.sparkles {
+    font-size: 2rem;
+    margin-top: 20px;
+    animation: twinkle 1.5s infinite;
+}
+
+@keyframes wave {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(20deg);
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* --- Result View --- */
+.split-view {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.image-box {
+    flex: 1;
+    min-width: 300px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+.image-box h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
